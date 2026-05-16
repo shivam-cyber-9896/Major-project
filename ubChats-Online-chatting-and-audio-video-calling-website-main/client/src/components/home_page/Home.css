@@ -1,0 +1,724 @@
+/* Home Page - Chat Interface Styles - StreamChat Green Theme */
+
+/* Main Layout */
+.home-page {
+  min-height: 100vh;
+  background-color: #F8FAFC;
+}
+
+.home-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.5rem;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .home-container {
+    padding: 1rem;
+  }
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+.home-back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.home-back-button:hover {
+  color: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+@media (min-width: 768px) {
+  .home-back-button {
+    display: none;
+  }
+}
+
+.home-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.home-logo-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background-color: #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.3);
+}
+
+.home-logo-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.home-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.home-logo-stream {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.home-logo-chat {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #22C55E;
+  margin-top: -2px;
+}
+
+.home-title {
+  margin: 0;
+  text-align: center;
+  flex-grow: 1;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+@media (min-width: 768px) {
+  .home-title-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-title-desktop {
+    display: none;
+  }
+}
+
+/* Menu Button */
+.home-menu-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: #64748B;
+  transition: color 0.2s ease;
+}
+
+.home-menu-button:hover {
+  color: #22C55E;
+}
+
+.home-menu-dropdown {
+  display: none;
+  list-style: none;
+  padding: 0.25rem;
+  margin: 0;
+  position: absolute;
+  z-index: 50;
+  top: 100%;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+}
+
+.home-menu-button:hover .home-menu-dropdown {
+  display: block;
+}
+
+.home-menu-item {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0F172A;
+  transition: all 0.2s ease;
+}
+
+.home-menu-item:hover {
+  background-color: #22C55E;
+  color: white;
+}
+
+/* Main Chat Card */
+.home-chat-card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.home-chat-layout {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+/* Inbox List Sidebar */
+.inbox-list {
+  width: 100%;
+  max-width: 380px;
+  border-right: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  .inbox-list {
+    max-width: 320px;
+  }
+  
+  .inbox-list-hidden {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .inbox-list {
+    max-width: none;
+  }
+  
+  .inbox-list-hidden-mobile {
+    display: none;
+  }
+}
+
+.inbox-list-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  padding: 0.5rem 1rem;
+}
+
+.inbox-search-container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.inbox-search-input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.5rem 0 0 0.5rem;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.inbox-search-input:focus {
+  border-color: #22C55E;
+}
+
+.inbox-search-button {
+  padding: 0.75rem;
+  background-color: #22C55E;
+  color: white;
+  border: none;
+  border-radius: 0 0.5rem 0.5rem 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inbox-search-button:hover {
+  background-color: #16A34A;
+}
+
+.inbox-list-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-top: 70px;
+  padding-bottom: 0.5rem;
+}
+
+/* Inbox Item */
+.inbox-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.inbox-item:hover {
+  background-color: #F8FAFC;
+}
+
+.inbox-item-active {
+  background-color: #F0FDF4;
+  border-left: 3px solid #22C55E;
+}
+
+.inbox-item-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.inbox-item-avatar-offline {
+  background-color: #94A3B8;
+}
+
+.inbox-item-info {
+  flex-grow: 1;
+  margin-left: 0.75rem;
+  min-width: 0;
+}
+
+.inbox-item-name {
+  font-weight: 600;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inbox-item-preview {
+  font-size: 0.875rem;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.25rem;
+}
+
+.inbox-item-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.inbox-item-time {
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+.inbox-item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.375rem;
+  background-color: #22C55E;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  margin-top: 0.25rem;
+}
+
+/* Inbox Content */
+.inbox-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .inbox-content-hidden {
+    display: none;
+  }
+}
+
+/* Inbox Header */
+.inbox-header {
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+}
+
+.inbox-header-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.inbox-header-info {
+  margin-left: 0.75rem;
+  flex-grow: 1;
+}
+
+.inbox-header-name {
+  font-weight: 700;
+  color: #0F172A;
+  font-size: 1.125rem;
+}
+
+.inbox-header-status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: #64748B;
+  margin-top: 0.25rem;
+}
+
+.inbox-header-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.inbox-header-status-online {
+  background-color: #22C55E;
+}
+
+.inbox-header-status-offline {
+  background-color: #EF4444;
+}
+
+.inbox-header-status-typing {
+  background-color: #22C55E;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.inbox-header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inbox-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem;
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inbox-header-btn-call {
+  background-color: #22C55E;
+}
+
+.inbox-header-btn-call:hover {
+  background-color: #16A34A;
+}
+
+.inbox-header-btn-video {
+  background-color: #0EA5E9;
+}
+
+.inbox-header-btn-video:hover {
+  background-color: #0284C7;
+}
+
+/* Messages Area */
+.inbox-messages {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.inbox-messages-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Message Bubbles */
+.message-wrapper {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 70%;
+}
+
+.message-wrapper-sent {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.message-wrapper-received {
+  margin-right: auto;
+}
+
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.message-avatar-me {
+  background-color: #22C55E;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.message-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.message-bubble-sent {
+  background-color: #22C55E;
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.message-bubble-received {
+  background-color: #F1F5F9;
+  color: #0F172A;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.message-sender {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.message-text {
+  line-height: 1.5;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  margin-top: 0.5rem;
+  text-align: right;
+}
+
+/* Inbox Footer */
+.inbox-footer {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid #E2E8F0;
+  background-color: #ffffff;
+}
+
+.inbox-input-container {
+  display: flex;
+  gap: 0;
+}
+
+.inbox-message-input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.5rem 0 0 0.5rem;
+  font-size: 0.9375rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-height: 44px;
+  max-height: 120px;
+}
+
+.inbox-message-input:focus {
+  border-color: #22C55E;
+}
+
+.inbox-send-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #22C55E;
+  color: white;
+  border: none;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.inbox-send-button:hover {
+  background-color: #16A34A;
+}
+
+/* Empty State */
+.inbox-empty {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  padding: 2rem;
+  text-align: center;
+}
+
+.inbox-empty-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  color: #E2E8F0;
+}
+
+.inbox-empty-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Mobile Divider */
+.mobile-divider {
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  margin: 0.25rem 0 0;
+}
+
+@media (min-width: 992px) {
+  .mobile-divider {
+    display: none;
+  }
+}
+
+/* Scrollbar Styling */
+.inbox-list-content::-webkit-scrollbar,
+.inbox-messages-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inbox-list-content::-webkit-scrollbar-track,
+.inbox-messages-scroll::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+.inbox-list-content::-webkit-scrollbar-thumb,
+.inbox-messages-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+.inbox-list-content::-webkit-scrollbar-thumb:hover,
+.inbox-messages-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* AI Assistant Styles */
+.ai-inbox-item {
+  display: flex;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #E2E8F0;
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+}
+
+.ai-inbox-item:hover {
+  background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+}
+
+.ai-inbox-item-active {
+  background: linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 100%);
+  border-left: 4px solid #22C55E;
+}
+
+.ai-inbox-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.3);
+}
+
+.ai-inbox-info {
+  margin-left: 0.875rem;
+  flex-grow: 1;
+}
+
+.ai-inbox-name {
+  font-weight: 700;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ai-inbox-badge {
+  padding: 0.125rem 0.5rem;
+  background-color: #22C55E;
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.ai-inbox-preview {
+  font-size: 0.875rem;
+  color: #64748B;
+  margin-top: 0.25rem;
+}

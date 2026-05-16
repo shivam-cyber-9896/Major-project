@@ -1,0 +1,13 @@
+/* Landing Page Component Styles - Plain CSS */
+
+@import './navbar.css';
+@import './hero.css';
+@import './features.css';
+@import './chatPreview.css';
+@import './howItWorks.css';
+@import './testimonials.css';
+@import './mobileApp.css';
+@import './faq.css';
+@import './cta.css';
+@import './about.css';
+@import './footer.css';

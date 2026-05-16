@@ -1,0 +1,474 @@
+/* Hero Section Styles */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+  background-color: #F8FAFC;
+}
+
+.hero-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-container {
+    padding: 0 2rem;
+  }
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-inner {
+    flex-direction: row;
+    gap: 4rem;
+  }
+}
+
+.hero-content {
+  width: 100%;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    width: 45%;
+    text-align: left;
+  }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #22C55E;
+}
+
+.hero-badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #22C55E;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  color: #0F172A;
+}
+
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+.hero-title-accent {
+  color: #22C55E;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  line-height: 1.625;
+  color: #64748B;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+  .hero-description {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-description {
+    font-size: 1.25rem;
+  }
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-buttons {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+}
+
+.hero-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #22C55E;
+  text-decoration: none;
+  box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.25);
+  transition: all 0.2s ease;
+}
+
+.hero-btn-primary:hover {
+  background-color: #16A34A;
+  box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.3);
+}
+
+.hero-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #0F172A;
+  background-color: #ffffff;
+  border: 2px solid #E2E8F0;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.hero-btn-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #22C55E;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-stats {
+    justify-content: flex-start;
+  }
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-value {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.hero-stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 3rem;
+  background-color: #E2E8F0;
+}
+
+.hero-visual {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-visual {
+    width: 50%;
+  }
+}
+
+.hero-visual-wrapper {
+  position: relative;
+}
+
+.hero-visual-glow-1 {
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 6rem;
+  height: 6rem;
+  background-color: rgba(34, 197, 94, 0.2);
+  border-radius: 9999px;
+  filter: blur(2rem);
+}
+
+.hero-visual-glow-2 {
+  position: absolute;
+  bottom: -1.5rem;
+  left: -1.5rem;
+  width: 8rem;
+  height: 8rem;
+  background-color: rgba(34, 197, 94, 0.1);
+  border-radius: 9999px;
+  filter: blur(3rem);
+}
+
+.hero-chat-card {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.1);
+}
+
+.hero-chat-header {
+  padding: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
+}
+
+.hero-chat-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-chat-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background-color: #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3);
+}
+
+.hero-chat-avatar-text {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hero-chat-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-chat-user-name {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.hero-chat-user-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #22C55E;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero-chat-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #22C55E;
+}
+
+.hero-chat-messages {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 18rem;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.hero-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.hero-message-sent {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.hero-message-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: #E2E8F0;
+  flex-shrink: 0;
+}
+
+.hero-message-bubble-received {
+  max-width: 75%;
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.25rem;
+  padding: 0.75rem;
+  background-color: #E2E8F0;
+  color: #0F172A;
+}
+
+.hero-message-bubble-sent {
+  max-width: 75%;
+  border-radius: 1rem;
+  border-bottom-right-radius: 0.25rem;
+  padding: 0.75rem;
+  background-color: #22C55E;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.2);
+}
+
+.hero-message-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hero-message-time {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.hero-message-time-received {
+  color: #64748B;
+}
+
+.hero-message-time-sent {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-typing {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.hero-typing-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.25rem;
+  background-color: #E2E8F0;
+}
+
+.hero-typing-dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.hero-typing-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #64748B;
+  animation: bounce 1s infinite;
+}
+
+.hero-typing-dot:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero-typing-dot:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.25rem);
+  }
+}
+
+.hero-chat-input {
+  padding: 1rem;
+  border-top: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
+}
+
+.hero-chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.hero-chat-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #0F172A;
+  font-size: 0.875rem;
+}
+
+.hero-chat-input-field::placeholder {
+  color: #64748B;
+}
+
+.hero-chat-send-btn {
+  background-color: #22C55E;
+  color: #ffffff;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3);
+  transition: background-color 0.2s ease;
+}
+
+.hero-chat-send-btn:hover {
+  background-color: #16A34A;
+}
