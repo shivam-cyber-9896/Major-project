@@ -26,6 +26,8 @@ class CallingService {
   public localVideoRef: HTMLVideoElement | null = null;
   public remoteVideoRef: HTMLVideoElement | null = null;
   public socket: any = null;
+  public partnerEmail: string | null = null;
+  public onConnectionStateChange: ((state: RTCPeerConnectionState) => void) | null = null;
 
   constructor() {
     this.setupPeerConnection();
@@ -43,6 +45,12 @@ class CallingService {
       };
 
       this.localStream = await navigator.mediaDevices.getUserMedia(constraints);
+      
+      // Attach to local video element immediately
+      if (this.localVideoRef && this.localStream) {
+        this.localVideoRef.srcObject = this.localStream;
+      }
+      
       return this.localStream;
     } catch (error) {
       console.error('Error accessing media devices:', error);
@@ -52,6 +60,12 @@ class CallingService {
 
   // Setup WebRTC peer connection
   private setupPeerConnection(): void {
+    // Clean up existing connection if any
+    if (this.peerConnection) {
+      this.peerConnection.close();
+      this.peerConnection = null;
+    }
+
     const configuration = {
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
@@ -82,12 +96,21 @@ class CallingService {
 
     this.peerConnection.onconnectionstatechange = () => {
       console.log('Connection state:', this.peerConnection?.connectionState);
+      if (this.onConnectionStateChange && this.peerConnection) {
+        this.onConnectionStateChange(this.peerConnection.connectionState);
+      }
     };
   }
 
   // Start a call
   async startCall(receiverEmail: string, socket: any): Promise<void> {
     try {
+      this.partnerEmail = receiverEmail;
+      this.socket = socket;
+
+      // Ensure we have a fresh peer connection
+      this.setupPeerConnection();
+      
       if (!this.localStream) {
         await this.initializeLocalMedia();
       }
@@ -96,8 +119,8 @@ class CallingService {
       if (this.localStream && this.peerConnection) {
         this.localStream.getTracks().forEach(track => {
           if (this.peerConnection && this.localStream && track) {
-        this.peerConnection.addTrack(track, this.localStream);
-      }
+            this.peerConnection.addTrack(track, this.localStream);
+          }
         });
       }
 
@@ -106,7 +129,6 @@ class CallingService {
       await this.peerConnection!.setLocalDescription(offer);
 
       // Send offer to receiver
-      this.socket = socket;
       this.sendSignal({
         type: 'offer',
         payload: offer,
@@ -122,8 +144,14 @@ class CallingService {
   }
 
   // Accept an incoming call
-  async acceptCall(offer: any, socket: any): Promise<void> {
+  async acceptCall(callerEmail: string, offer: any, socket: any): Promise<void> {
     try {
+      this.partnerEmail = callerEmail;
+      this.socket = socket;
+
+      // Ensure we have a fresh peer connection
+      this.setupPeerConnection();
+      
       if (!this.localStream) {
         await this.initializeLocalMedia();
       }
@@ -132,8 +160,8 @@ class CallingService {
       if (this.localStream && this.peerConnection) {
         this.localStream.getTracks().forEach(track => {
           if (this.peerConnection && this.localStream && track) {
-        this.peerConnection.addTrack(track, this.localStream);
-      }
+            this.peerConnection.addTrack(track, this.localStream);
+          }
         });
       }
 
@@ -143,7 +171,6 @@ class CallingService {
       await this.peerConnection!.setLocalDescription(answer);
 
       // Send answer back
-      this.socket = socket;
       this.sendSignal({
         type: 'answer',
         payload: answer,
@@ -162,7 +189,7 @@ class CallingService {
     try {
       switch (signal.type) {
         case 'offer':
-          await this.handleOffer(signal.payload);
+          await this.acceptCall(signal.sender, signal.payload, this.socket);
           break;
         case 'answer':
           await this.handleAnswer(signal.payload);
@@ -179,10 +206,6 @@ class CallingService {
     }
   }
 
-  private async handleOffer(offer: any): Promise<void> {
-    await this.peerConnection!.setRemoteDescription(offer);
-  }
-
   private async handleAnswer(answer: any): Promise<void> {
     await this.peerConnection!.setRemoteDescription(answer);
   }
@@ -193,8 +216,12 @@ class CallingService {
 
   // Send WebRTC signal through socket
   private sendSignal(signal: Partial<CallSignal>): void {
-    if (this.socket) {
-      this.socket.emit('call-signal', signal);
+    if (this.socket && this.partnerEmail) {
+      this.socket.emit('call-signal', {
+        ...signal,
+        receiver: this.partnerEmail,
+        sender: this.socket.auth?.email
+      });
     }
   }
 

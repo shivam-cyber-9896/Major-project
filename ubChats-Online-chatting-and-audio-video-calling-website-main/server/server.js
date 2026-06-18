@@ -30,7 +30,7 @@ const aiRoutes = require("./routes/aiRoutes");
 
 const ioServer = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
   },
 });
 
@@ -77,10 +77,11 @@ async function main() {
 }
 
 ioServer.on("connection", async (socket) => {
+  let inboxIds = [];
   try {
     console.log(`🔗 User connected: ${socket.handshake.auth.email}`);
     
-    const inboxIds = (
+    inboxIds = (
       await getInboxListWithOverView(socket.handshake.auth.email, ioServer)
     ).map((inbox) => inbox.inboxId);
     
@@ -250,6 +251,22 @@ app.get("/api/inbox_list_with_overview/:email", async (req, res) => {
   } catch (error) {
     console.error("❌ Error fetching inbox list:", error.message);
     res.status(500).json({ error: "Failed to fetch inbox list" });
+  }
+});
+
+app.get("/api/messages/:inboxId", async (req, res) => {
+  try {
+    const { inboxId } = req.params;
+    
+    if (!inboxId) {
+      return res.status(400).json({ error: "Inbox ID is required" });
+    }
+    
+    const messages = await getMessages(inboxId);
+    res.json(messages);
+  } catch (error) {
+    console.error("❌ Error fetching messages:", error.message);
+    res.status(500).json({ error: "Failed to fetch messages" });
   }
 });
 

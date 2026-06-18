@@ -22,3 +22,24 @@ export const searchNonConnectedUsersAtom = atom<boolean>(false);
 export const primarySocketAtom = atom<Socket | null>(null);
 
 export const showAIChatAtom = atom<boolean>(false);
+
+// Calling state atoms
+export const callingStateAtom = atom<{
+  isInCall: boolean;
+  isCalling: boolean;
+  targetEmail: string | null;
+  callType: 'audio' | 'video' | null;
+}>({
+  isInCall: false,
+  isCalling: false,
+  targetEmail: null,
+  callType: null,
+});
+
+export const incomingCallAtom = atom<{
+  caller: string;
+  callerName: string;
+  callId?: string;
+  roomId?: string;
+  type?: string;
+} | null>(null);
